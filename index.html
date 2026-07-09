@@ -25,8 +25,28 @@
     <p class="eyebrow">Your Color Journey</p>
     <h1>Discover the colors that truly harmonize with you.</h1>
     <p class="lead">My Season Pro turns a few well-lit photos into a personal color season, a curated palette, and styling guidance — calculated entirely on your device.</p>
+    <a class="store-badge" href="https://apps.apple.com/app/id6786192185" aria-label="Download My Season Pro on the App Store">
+      <img src="assets/appstore-badge.svg" alt="Download on the App Store" width="168" height="56" />
+    </a>
   </section>
+</div>
 
+<section class="showcase" aria-label="App screenshots">
+  <div class="carousel">
+    <button class="car-btn prev" type="button" aria-label="Previous screenshot">&#8249;</button>
+    <div class="car-track" id="carTrack">
+      <img src="assets/shots/01_home.jpg" alt="Find the colors that truly suit you — home screen" loading="lazy" />
+      <img src="assets/shots/02_sampling.jpg" alt="Sample your true colors with lab-grade accuracy" loading="lazy" />
+      <img src="assets/shots/03_reveal_loader.jpg" alt="Your personal color reveal" loading="lazy" />
+      <img src="assets/shots/04_season.jpg" alt="Your color season" loading="lazy" />
+      <img src="assets/shots/05_palette.jpg" alt="A curated palette made for you" loading="lazy" />
+      <img src="assets/shots/06_report.jpg" alt="A shareable color report" loading="lazy" />
+    </div>
+    <button class="car-btn next" type="button" aria-label="Next screenshot">&#8250;</button>
+  </div>
+</section>
+
+<div class="wrap">
   <main>
     <div class="cards">
       <a class="card" href="manual.html">
@@ -46,6 +66,16 @@
       </a>
     </div>
 
+    <section class="callout callout--cta">
+      <div>
+        <h2>Find your season</h2>
+        <p class="muted" style="margin:0">Lab-grade color analysis, your palette, WOW tones and styling — right on your iPhone.</p>
+      </div>
+      <a class="store-badge" href="https://apps.apple.com/app/id6786192185" aria-label="Download My Season Pro on the App Store">
+        <img src="assets/appstore-badge.svg" alt="Download on the App Store" width="168" height="56" />
+      </a>
+    </section>
+
     <section class="callout">
       <p class="pill">🔒 Private by design</p>
       <p style="margin-top:14px">My Season Pro performs its color analysis locally. Your photos are never uploaded, and there is no account to create. You decide if and when to share your results.</p>
@@ -64,5 +94,20 @@
     <div>© 2026 My Season Pro. All rights reserved.</div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var track = document.getElementById('carTrack');
+  if (!track) return;
+  function step() {
+    var img = track.querySelector('img');
+    return img ? img.getBoundingClientRect().width + 16 : track.clientWidth * 0.8;
+  }
+  var prev = document.querySelector('.car-btn.prev');
+  var next = document.querySelector('.car-btn.next');
+  if (prev) prev.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+  if (next) next.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+})();
+</script>
 </body>
 </html>

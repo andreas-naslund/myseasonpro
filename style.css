@@ -183,6 +183,87 @@ li { margin: 6px 0; }
 }
 .btn:hover { background: var(--tint-pressed); text-decoration: none; color: #fff; }
 
+/* App Store badge */
+.store-badge {
+  display: inline-block;
+  margin-top: 22px;
+  line-height: 0;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.store-badge:hover { transform: translateY(-1px); opacity: 0.9; text-decoration: none; }
+.store-badge img { height: 56px; width: auto; display: block; }
+
+/* Screenshot carousel */
+.showcase {
+  margin: 30px 0 8px;
+  padding: 8px 0 4px;
+}
+.carousel {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.car-track {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding: 8px 2px 18px;
+}
+.car-track::-webkit-scrollbar { display: none; }
+.car-track img {
+  flex: 0 0 auto;
+  width: 232px;
+  max-width: 62vw;
+  height: auto;
+  border-radius: 22px;
+  border: 1px solid var(--border);
+  box-shadow: 0 14px 40px rgba(43, 31, 28, 0.10);
+  scroll-snap-align: center;
+  background: var(--surface);
+}
+.car-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 18px rgba(43, 31, 28, 0.12);
+  z-index: 2;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.car-btn:hover { transform: translateY(-50%) scale(1.06); background: var(--surface-elevated); }
+.car-btn.prev { left: 4px; }
+.car-btn.next { right: 4px; }
+@media (max-width: 620px) {
+  .car-btn { display: none; }
+  .car-track img { width: 250px; max-width: 74vw; }
+}
+
+/* CTA callout with badge */
+.callout--cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--surface-elevated) 100%);
+}
+.callout--cta h2 { margin: 0 0 4px; }
+.callout--cta .store-badge { margin-top: 0; }
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);
